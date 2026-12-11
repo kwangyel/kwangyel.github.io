@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Admin · Kinley Wangyel</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <style>
+      .admin-wrap {
+        max-width: 60rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.5rem 4rem;
+      }
+      .admin-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+      .admin-top h1 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: 2rem;
+        margin: 0;
+      }
+      .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.75rem;
+        margin-bottom: 1.5rem;
+      }
+      .field {
+        margin-bottom: 1.1rem;
+      }
+      .field label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+      }
+      .field input,
+      .field textarea {
+        width: 100%;
+        padding: 0.7rem 0.9rem;
+        font-family: var(--sans);
+        font-size: 0.98rem;
+        color: var(--text);
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+      }
+      .field textarea {
+        resize: vertical;
+        line-height: 1.6;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.9rem;
+      }
+      .field input:focus,
+      .field textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+      .hint {
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        margin: 0.35rem 0 0;
+      }
+      .row {
+        display: grid;
+        gap: 1rem;
+      }
+      @media (min-width: 640px) {
+        .row-3 {
+          grid-template-columns: 1fr 1fr 1fr;
+        }
+      }
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        align-items: center;
+      }
+      .btn-danger {
+        background: transparent;
+        color: #d4553f;
+        border-color: color-mix(in srgb, #d4553f 40%, var(--border));
+      }
+      .btn-danger:hover {
+        background: color-mix(in srgb, #d4553f 12%, transparent);
+      }
+      .post-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.9rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .post-row:last-child {
+        border-bottom: none;
+      }
+      .post-row .meta {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+      .status {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.9rem;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        display: none;
+      }
+      .status.show {
+        display: block;
+      }
+      .status.ok {
+        background: color-mix(in srgb, #2e9e5b 14%, transparent);
+        color: #2e9e5b;
+      }
+      .status.err {
+        background: color-mix(in srgb, #d4553f 14%, transparent);
+        color: #d4553f;
+      }
+      .status.info {
+        background: var(--accent-dim);
+        color: var(--accent);
+      }
+      .preview {
+        border-top: 1px dashed var(--border);
+        margin-top: 1rem;
+        padding-top: 1rem;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="admin-wrap">
+      <div class="admin-top">
+        <h1>Admin</h1>
+        <div class="btn-row">
+          <a class="btn btn-ghost" href="index.html">View site</a>
+          <button class="btn btn-ghost" type="button" data-logout hidden>Log out</button>
+        </div>
+      </div>
+
+      <div id="status" class="status"></div>
+
+      <!-- Login -->
+      <section class="card" data-login>
+        <h2 style="margin-top: 0">Log in</h2>
+        <p class="hint">
+          This admin runs entirely in your browser. Logging in means pasting a GitHub access token
+          with permission to write to this repository. The token is stored only in this browser
+          (localStorage) and sent directly to github.com — it is never published to the site.
+        </p>
+        <div class="field">
+          <label for="owner">Repository owner</label>
+          <input id="owner" value="kwangyel" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="repo">Repository name</label>
+          <input id="repo" value="kwangyel.github.io" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="branch">Branch</label>
+          <input id="branch" value="main" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="token">GitHub token</label>
+          <input id="token" type="password" placeholder="github_pat_… or ghp_…" autocomplete="off" />
+          <p class="hint">
+            Create a <strong>fine-grained personal access token</strong> at
+            github.com/settings/tokens scoped to only this repository, with
+            <strong>Contents: Read and write</strong>. Keep it secret.
+          </p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" type="button" data-login-btn>Log in</button>
+          <label class="hint" style="display: flex; align-items: center; gap: 0.4rem">
+            <input type="checkbox" id="remember" checked style="width: auto" /> Remember on this
+            device
+          </label>
+        </div>
+      </section>
+
+      <!-- Dashboard -->
+      <div data-dashboard hidden>
+        <section class="card">
+          <div class="admin-top" style="margin-bottom: 1rem">
+            <h2 style="margin: 0; font-family: var(--serif); font-weight: 400">Posts</h2>
+            <button class="btn btn-primary" type="button" data-new>+ New post</button>
+          </div>
+          <div data-post-list></div>
+        </section>
+
+        <!-- Editor -->
+        <section class="card" data-editor hidden>
+          <h2 style="margin-top: 0; font-family: var(--serif); font-weight: 400" data-editor-title>
+            New post
+          </h2>
+          <div class="field">
+            <label for="f-title">Title</label>
+            <input id="f-title" autocomplete="off" />
+          </div>
+          <div class="row row-3">
+            <div class="field">
+              <label for="f-slug">Slug (URL)</label>
+              <input id="f-slug" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="f-date">Date</label>
+              <input id="f-date" type="date" />
+            </div>
+            <div class="field">
+              <label for="f-tags">Tags (comma-separated)</label>
+              <input id="f-tags" autocomplete="off" placeholder="project, note" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-excerpt">Excerpt (shown in the list)</label>
+            <input id="f-excerpt" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="f-body">Body (Markdown)</label>
+            <textarea id="f-body" rows="14"></textarea>
+            <p class="hint">
+              Markdown supported: **bold**, _italic_, # headings, lists, [links](url), > quotes,
+              `code`, and images.
+            </p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="button" data-save>Publish</button>
+            <button class="btn btn-ghost" type="button" data-preview-btn>Toggle preview</button>
+            <button class="btn btn-ghost" type="button" data-cancel>Cancel</button>
+          </div>
+          <div class="preview" data-preview hidden>
+            <div class="post-body" data-preview-body></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+    <script src="assets/admin.js" defer></script>
+  </body>
+</html>

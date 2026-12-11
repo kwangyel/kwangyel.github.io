@@ -1,0 +1,36 @@
+{
+  "posts": [
+    {
+      "slug": "welcome",
+      "title": "Welcome",
+      "date": "2026-12-11",
+      "tags": ["note"],
+      "excerpt": "A quick hello, and what this space is for.",
+      "body": "This is where I'll write about the things I build and the things I'm curious about.\n\nNo particular theme — projects, half-finished ideas, notes to my future self. Thanks for stopping by.\n\n> You can edit, add or delete posts from the **Admin** page — no need to touch the code."
+    },
+    {
+      "slug": "zhidhay-platform",
+      "title": "Zhidhay Platform",
+      "date": "2026-11-01",
+      "tags": ["project", "proptech", "ai"],
+      "excerpt": "An AI-powered rental management platform, currently serving 300+ properties.",
+      "body": "**Zhidhay** is an AI-powered rental management platform that streamlines tenant screening, maintenance requests, payments, and communication.\n\nIt's currently serving **300+ properties** and expanding in Bhutan and beyond.\n\nMore write-ups on the architecture and the problems we're solving are coming soon."
+    },
+    {
+      "slug": "bhutan-building-registry",
+      "title": "Bhutan Building Registry",
+      "date": "2021-06-01",
+      "tags": ["project", "gis", "public-systems"],
+      "excerpt": "Bhutan's first comprehensive national building database — over 300,000 structures mapped.",
+      "body": "I led the development of Bhutan's first comprehensive national building database, mapping over **300,000 structures** and creating a foundation for planning initiatives.\n\nThe work combined GIS, field data collection and a lot of careful data modelling to make something that could actually be used day to day."
+    },
+    {
+      "slug": "covid-19-tracing-system",
+      "title": "COVID-19 Tracing System",
+      "date": "2020-04-01",
+      "tags": ["project", "gis", "public-health"],
+      "excerpt": "Real-time contact tracing and spatial vaccine administration software, deployed nationwide.",
+      "body": "During the pandemic I built real-time contact tracing and spatial vaccine administration software that was deployed nationwide.\n\nIt helped authorities track cases and vaccination coverage, and was one of the more intense but rewarding things I've worked on."
+    }
+  ]
+}

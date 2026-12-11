@@ -53,16 +53,7 @@ if (navToggle && mobileNav) {
   });
 }
 
-document.querySelectorAll(".project-card").forEach((card, i) => {
-  card.setAttribute("data-reveal", "");
-  card.style.setProperty("--i", String(i));
-});
-
-document
-  .querySelectorAll(
-    ".section-head, .about-layout > *, .skill-chips, .contact-card, .hero-content > *"
-  )
-  .forEach((el) => el.setAttribute("data-reveal", ""));
+/* --- Reveal animation --- */
 
 const revealObserver = new IntersectionObserver(
   (entries) => {
@@ -76,4 +67,75 @@ const revealObserver = new IntersectionObserver(
   { rootMargin: "0px 0px -8% 0px", threshold: 0.1 }
 );
 
-document.querySelectorAll("[data-reveal]").forEach((el) => revealObserver.observe(el));
+function observeReveal(el) {
+  el.setAttribute("data-reveal", "");
+  revealObserver.observe(el);
+}
+
+document
+  .querySelectorAll(".section-head, .about-layout > *, .contact-card, .hero-content > *")
+  .forEach(observeReveal);
+
+/* --- Blogs & Projects list --- */
+
+function escapeHtml(str) {
+  return String(str || "").replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]
+  );
+}
+
+function formatDate(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+}
+
+async function loadPosts() {
+  const list = document.querySelector("[data-posts]");
+  if (!list) return;
+  const status = list.querySelector("[data-posts-status]");
+
+  try {
+    const res = await fetch("data/posts.json", { cache: "no-store" });
+    if (!res.ok) throw new Error(String(res.status));
+    const data = await res.json();
+    const posts = (Array.isArray(data) ? data : data.posts || [])
+      .filter((p) => p && p.title)
+      .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+
+    if (!posts.length) {
+      if (status) status.textContent = "No posts yet — check back soon.";
+      return;
+    }
+
+    list.innerHTML = posts
+      .map((p) => {
+        const slug = encodeURIComponent(p.slug || "");
+        const tags = (p.tags || [])
+          .map((t) => `<span>${escapeHtml(t)}</span>`)
+          .join("");
+        return `
+          <li>
+            <a class="project-card" href="post.html?slug=${slug}">
+              ${p.date ? `<p class="post-date">${escapeHtml(formatDate(p.date))}</p>` : ""}
+              <h3>${escapeHtml(p.title)}</h3>
+              <p>${escapeHtml(p.excerpt || "")}</p>
+              ${tags ? `<div class="post-tags">${tags}</div>` : ""}
+              <p class="post-read">Read →</p>
+            </a>
+          </li>`;
+      })
+      .join("");
+
+    list.querySelectorAll(".project-card").forEach((card, i) => {
+      card.style.setProperty("--i", String(i));
+      observeReveal(card);
+    });
+  } catch (err) {
+    if (status) status.textContent = "Couldn't load posts right now.";
+  }
+}
+
+loadPosts();
