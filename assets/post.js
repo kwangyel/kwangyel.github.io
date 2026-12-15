@@ -27,28 +27,10 @@ if (themeToggle) {
 const yearEl = document.querySelector("[data-year]");
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-function escapeHtml(str) {
-  return String(str || "").replace(
-    /[&<>"']/g,
-    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]
-  );
-}
-
-function formatDate(iso) {
-  if (!iso) return "";
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
-}
-
-function renderMarkdown(md) {
-  const raw = window.marked ? window.marked.parse(md || "") : escapeHtml(md || "");
-  return window.DOMPurify ? window.DOMPurify.sanitize(raw) : raw;
-}
-
 async function loadPost() {
   const body = document.querySelector("[data-post-body]");
   if (!body) return;
+  const { escapeHtml, formatDate, renderMarkdown } = window.Blog;
 
   const slug = new URLSearchParams(location.search).get("slug");
   if (!slug) {
@@ -57,12 +39,7 @@ async function loadPost() {
   }
 
   try {
-    const res = await fetch("data/posts.json", { cache: "no-store" });
-    if (!res.ok) throw new Error(String(res.status));
-    const data = await res.json();
-    const posts = Array.isArray(data) ? data : data.posts || [];
-    const post = posts.find((p) => p && p.slug === slug);
-
+    const post = await window.Blog.fetchPost(slug);
     if (!post) {
       body.innerHTML = '<p class="post-meta">Post not found.</p>';
       return;

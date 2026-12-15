@@ -78,32 +78,14 @@ document
 
 /* --- Blogs & Projects list --- */
 
-function escapeHtml(str) {
-  return String(str || "").replace(
-    /[&<>"']/g,
-    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]
-  );
-}
-
-function formatDate(iso) {
-  if (!iso) return "";
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
-}
-
 async function loadPosts() {
   const list = document.querySelector("[data-posts]");
   if (!list) return;
   const status = list.querySelector("[data-posts-status]");
+  const { escapeHtml, formatDate } = window.Blog;
 
   try {
-    const res = await fetch("data/posts.json", { cache: "no-store" });
-    if (!res.ok) throw new Error(String(res.status));
-    const data = await res.json();
-    const posts = (Array.isArray(data) ? data : data.posts || [])
-      .filter((p) => p && p.title)
-      .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    const posts = await window.Blog.fetchAll();
 
     if (!posts.length) {
       if (status) status.textContent = "No posts yet — check back soon.";
